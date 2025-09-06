@@ -3,42 +3,88 @@
 
 #include <stdio.h>
 
-#define TAB_SIZE 10
+#define SIZE 5  // Tamanho da matriz 5x5
+
+// Função para imprimir a matriz
+void imprimirMatriz(int matriz[SIZE][SIZE]) {
+    int i, j;  // Declarar variáveis fora do for
+    for (i = 0; i < SIZE; i++) {
+        for (j = 0; j < SIZE; j++) {
+            printf("%d ", matriz[i][j]);
+        }
+        printf("\n");
+    }
+    printf("\n");
+}
+
+// Preenche a matriz com o padrão cone
+void preencherCone(int matriz[SIZE][SIZE]) {
+    int i, j;  // Declarar variáveis fora do for
+    // Zera toda a matriz
+    for (i = 0; i < SIZE; i++)
+        for (j = 0; j < SIZE; j++)
+            matriz[i][j] = 0;
+
+    // Padrão cone (base no centro da matriz)
+    matriz[0][2] = 1;
+
+    for (j = 1; j <= 3; j++)
+        matriz[1][j] = 1;
+
+    for (j = 0; j < SIZE; j++)
+        matriz[2][j] = 1;
+}
+
+// Preenche a matriz com o padrão octaedro
+void preencherOctaedro(int matriz[SIZE][SIZE]) {
+    int i, j;  // Declarar variáveis fora do for
+    // Zera toda a matriz
+    for (i = 0; i < SIZE; i++)
+        for (j = 0; j < SIZE; j++)
+            matriz[i][j] = 0;
+
+    matriz[0][2] = 1;
+
+    for (j = 1; j <= 3; j++)
+        matriz[1][j] = 1;
+
+    matriz[2][2] = 1;
+}
+
+// Preenche a matriz com o padrão cruz
+void preencherCruz(int matriz[SIZE][SIZE]) {
+    int i, j;  // Declarar variáveis fora do for
+    // Zera toda a matriz
+    for (i = 0; i < SIZE; i++)
+        for (j = 0; j < SIZE; j++)
+            matriz[i][j] = 0;
+
+    matriz[0][2] = 1;
+
+    for (j = 0; j < SIZE; j++)
+        matriz[1][j] = 1;
+
+    matriz[2][2] = 1;
+}
 
 int main() {
-    int tabuleiro[TAB_SIZE][TAB_SIZE] = {0};
+    int cone[SIZE][SIZE];
+    int octaedro[SIZE][SIZE];
+    int cruz[SIZE][SIZE];
+    int i, j;  // Declarar variáveis fora do for
 
-    int navio_vertical_tamanho = 3;
-    int navio_vertical_x = 2;
-    int navio_vertical_y = 4;
+    preencherCone(cone);
+    preencherOctaedro(octaedro);
+    preencherCruz(cruz);
 
-    int navio_horizontal_tamanho = 4;
-    int navio_horizontal_x = 6;
-    int navio_horizontal_y = 1;
+    printf("Habilidade em Cone:\n");
+    imprimirMatriz(cone);
 
-    int i;  // Declarar i uma única vez
+    printf("Habilidade em Octaedro:\n");
+    imprimirMatriz(octaedro);
 
-    // Posicionando navio vertical
-    for (i = 0; i < navio_vertical_tamanho; i++) {
-        tabuleiro[navio_vertical_y + i][navio_vertical_x] = 1;
-    }
-
-    // Posicionando navio horizontal
-    for (i = 0; i < navio_horizontal_tamanho; i++) {
-        tabuleiro[navio_horizontal_y][navio_horizontal_x + i] = 2;
-    }
-
-    printf("Navio Vertical (tamanho %d) posicionado em:\n", navio_vertical_tamanho);
-    for (i = 0; i < navio_vertical_tamanho; i++) {
-        printf("Parte %d: (Linha %d, Coluna %d)\n", i + 1, navio_vertical_y + i, navio_vertical_x);
-    }
-
-    printf("\n");
-
-    printf("Navio Horizontal (tamanho %d) posicionado em:\n", navio_horizontal_tamanho);
-    for (i = 0; i < navio_horizontal_tamanho; i++) {
-        printf("Parte %d: (Linha %d, Coluna %d)\n", i + 1, navio_horizontal_y, navio_horizontal_x + i);
-    }
+    printf("Habilidade em Cruz:\n");
+    imprimirMatriz(cruz);
 
     return 0;
 
